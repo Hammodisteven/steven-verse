@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Steven Verse — Next-Gen Tech & Trending Gear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0A0F;
+      --surface:   #13131A;
+      --card:      #1C1C27;
+      --border:    #2A2A3A;
+      --accent:    #6C63FF;
+      --accent2:   #FF6584;
+      --text:      #F0F0F8;
+      --muted:     #7A7A9A;
+      --glow:      rgba(108,99,255,0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      padding: 10px 22px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.875rem;
+      transition: opacity .2s, transform .2s;
+    }
+    .nav-cta:hover { opacity: .88; transform: translateY(-1px); }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .cart-icon { cursor: pointer; color: var(--muted); font-size: 1.3rem; transition: color .2s; }
+    .cart-icon:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 120px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,101,132,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(108,99,255,0.12); border: 1px solid rgba(108,99,255,0.3);
+      color: var(--accent); padding: 6px 16px; border-radius: 99px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.4; transform:scale(1.4); }
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      max-width: 800px;
+      margin-bottom: 28px;
+    }
+    .hero h1 .line-accent { color: var(--accent); }
+    .hero p {
+      color: var(--muted); font-size: 1.15rem;
+      max-width: 480px; margin-bottom: 44px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 16px 36px; border-radius: 10px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 24px var(--glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px var(--glow); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      padding: 16px 36px; border-radius: 10px;
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none; border: 1px solid var(--border); cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 72px;
+      border-top: 1px solid var(--border); padding-top: 36px;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--text);
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── MARQUEE STRIP ── */
+    .marquee-wrap {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: scroll-x 22s linear infinite;
+    }
+    .marquee-inner span {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-right: 48px;
+    }
+    .marquee-inner span.dot { color: var(--accent); font-size: 1rem; vertical-align: middle; }
+    @keyframes scroll-x {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; }
+
+    /* ── FEATURED PRODUCTS ── */
+    #shop { background: var(--bg); }
+    .shop-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-tab {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); padding: 8px 18px; border-radius: 99px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 40px rgba(108,99,255,0.15);
+    }
+    .product-img {
+      width: 100%; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--accent2); color: #fff;
+      padding: 4px 10px; border-radius: 6px;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    }
+    .badge.new { background: #2DD4BF; }
+    .badge.sale { background: var(--accent2); }
+    .product-info { padding: 20px; }
+    .product-cat { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .product-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .product-row { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .product-price { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+    .product-price .old { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+    .add-btn {
+      background: var(--accent); color: #fff; border: none;
+      padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: opacity .2s, transform .2s;
+    }
+    .add-btn:hover { opacity: .85; transform: scale(1.04); }
+    .stars { color: #F59E0B; font-size: 0.8rem; margin-top: 6px; }
+
+    /* product bg colors */
+    .p-blue  { background: linear-gradient(135deg, #1a1a30 0%, #13132a 100%); }
+    .p-purple{ background: linear-gradient(135deg, #1e1228 0%, #13101c 100%); }
+    .p-teal  { background: linear-gradient(135deg, #0d2020 0%, #0a1a1a 100%); }
+    .p-rose  { background: linear-gradient(135deg, #271020 0%, #1a0a14 100%); }
+    .p-dark  { background: linear-gradient(135deg, #141420 0%, #0d0d18 100%); }
+    .p-green { background: linear-gradient(135deg, #0f1f0f 0%, #0a150a 100%); }
+
+    /* ── FEATURES ── */
+    #features { background: var(--surface); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .feature-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      transition: border-color .2s;
+    }
+    .feature-card:hover { border-color: var(--accent); }
+    .feature-icon { font-size: 2.2rem; margin-bottom: 20px; }
+    .feature-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── TRENDING BANNER ── */
+    .trending-banner {
+      background: linear-gradient(135deg, #1a1040 0%, #0d0820 100%);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 24px;
+      padding: 72px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+      position: relative; overflow: hidden;
+    }
+    .trending-banner::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(108,99,255,0.2), transparent 70%);
+    }
+    .trending-text h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 800; letter-spacing: -1px; margin-bottom: 14px;
+    }
+    .trending-text p { color: var(--muted); max-width: 440px; }
+    .timer { display: flex; gap: 16px; margin-top: 28px; }
+    .time-box {
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px; text-align: center; min-width: 70px;
+    }
+    .time-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; }
+    .time-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── NEWSLETTER ── */
+    #newsletter { background: var(--bg); }
+    .newsletter-inner {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 72px 5%; text-align: center;
+    }
+    .newsletter-inner h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; margin-bottom: 14px; }
+    .newsletter-inner p { color: var(--muted); margin-bottom: 36px; }
+    .email-row { display: flex; gap: 12px; max-width: 500px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+    .email-row input {
+      flex: 1; min-width: 220px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 14px 20px; border-radius: 10px;
+      font-size: 0.95rem; outline: none; font-family: 'Inter', sans-serif;
+      transition: border-color .2s;
+    }
+    .email-row input::placeholder { color: var(--muted); }
+    .email-row input:focus { border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 72px 5% 36px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.9rem; margin-top: 16px; max-width: 280px; line-height: 1.7; }
+    .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--text); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .footer-bottom p { color: var(--muted); font-size: 0.82rem; }
+    .socials { display: flex; gap: 16px; }
+    .social-btn {
+      background: var(--card); border: 1px solid var(--border);
+      width: 38px; height: 38px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; cursor: pointer; transition: border-color .2s, background .2s;
+      text-decoration: none; color: var(--muted);
+    }
+    .social-btn:hover { border-color: var(--accent); background: rgba(108,99,255,0.1); color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .trending-banner { text-align: center; justify-content: center; }
+    }
+    @media (max-width: 500px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* toast */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      background: var(--accent); color: #fff;
+      padding: 14px 24px; border-radius: 12px;
+      font-weight: 600; font-size: 0.9rem;
+      transform: translateY(80px); opacity: 0;
+      transition: all .35s cubic-bezier(.34,1.56,.64,1);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Steven<span>Verse</span></a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#trending">Trending</a></li>
+    <li><a href="#features">Why Us</a></li>
+    <li><a href="#newsletter">Deals</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="cart-icon" onclick="showToast('🛒 Cart coming soon!')">🛒</div>
+    <a href="#shop" class="nav-cta">Shop Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-eyebrow">Drop shipping · Fast delivery · Trending gear</div>
+  <h1>
+    Tech That Moves<br>
+    <span class="line-accent">At Your Speed.</span>
+  </h1>
+  <p>From next-gen electronics to the hottest trending products — Steven Verse delivers the future straight to your door.</p>
+  <div class="hero-btns">
+    <a href="#shop" class="btn-primary">Explore Products</a>
+    <a href="#trending" class="btn-outline">See What's Trending</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">1.2<span>K+</span></div>
+      <div class="stat-label">Products Listed</div>
+    </div>
+    <div>
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Satisfaction Rate</div>
+    </div>
+    <div>
+      <div class="stat-num">48<span>h</span></div>
+      <div class="stat-label">Avg. Dispatch Time</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Wireless Earbuds</span><span class="dot">✦</span>
+    <span>Smart Watches</span><span class="dot">✦</span>
+    <span>Gaming Gear</span><span class="dot">✦</span>
+    <span>Phone Accessories</span><span class="dot">✦</span>
+    <span>Portable Speakers</span><span class="dot">✦</span>
+    <span>LED Lighting</span><span class="dot">✦</span>
+    <span>Trending Gadgets</span><span class="dot">✦</span>
+    <span>Drone Tech</span><span class="dot">✦</span>
+    <span>Smart Home</span><span class="dot">✦</span>
+    <!-- repeat for seamless scroll -->
+    <span>Wireless Earbuds</span><span class="dot">✦</span>
+    <span>Smart Watches</span><span class="dot">✦</span>
+    <span>Gaming Gear</span><span class="dot">✦</span>
+    <span>Phone Accessories</span><span class="dot">✦</span>
+    <span>Portable Speakers</span><span class="dot">✦</span>
+    <span>LED Lighting</span><span class="dot">✦</span>
+    <span>Trending Gadgets</span><span class="dot">✦</span>
+    <span>Drone Tech</span><span class="dot">✦</span>
+    <span>Smart Home</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="shop-header">
+    <div>
+      <div class="section-label">Featured Products</div>
+      <h2 class="section-title">Hand-Picked Drops</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterTab(this)">All</button>
+      <button class="filter-tab" onclick="filterTab(this)">Electronics</button>
+      <button class="filter-tab" onclick="filterTab(this)">Trending</button>
+      <button class="filter-tab" onclick="filterTab(this)">Deals</button>
+    </div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img p-blue">
+        🎧
+        <div class="badge new">New</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Audio</div>
+        <div class="product-name">ProBass ANC Buds X1</div>
+        <div class="stars">★★★★★ <span style="color:var(--muted)">(214)</span></div>
+        <div class="product-row">
+          <div class="product-price">$49.99</div>
+          <button class="add-btn" onclick="addCart('ProBass ANC Buds X1')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img p-purple">
+        ⌚
+        <div class="badge sale">Sale</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Wearables</div>
+        <div class="product-name">HorizonFit Pro Watch</div>
+        <div class="stars">★★★★☆ <span style="color:var(--muted)">(187)</span></div>
+        <div class="product-row">
+          <div class="product-price">$79.99 <span class="old">$109</span></div>
+          <button class="add-btn" onclick="addCart('HorizonFit Pro Watch')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img p-teal">
+        🔊
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Audio</div>
+        <div class="product-name">BoomCube Portable Speaker</div>
+        <div class="stars">★★★★★ <span style="color:var(--muted)">(96)</span></div>
+        <div class="product-row">
+          <div class="product-price">$34.99</div>
+          <button class="add-btn" onclick="addCart('BoomCube Speaker')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img p-rose">
+        💡
+        <div class="badge new">New</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Smart Home</div>
+        <div class="product-name">VibeLed RGB Sync Strip</div>
+        <div class="stars">★★★★☆ <span style="color:var(--muted)">(312)</span></div>
+        <div class="product-row">
+          <div class="product-price">$22.99</div>
+          <button class="add-btn" onclick="addCart('VibeLed RGB Strip')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img p-dark">
+        🎮
+        <div class="badge sale">Sale</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Gaming</div>
+        <div class="product-name">QuantumPad Wireless Controller</div>
+        <div class="stars">★★★★★ <span style="color:var(--muted)">(441)</span></div>
+        <div class="product-row">
+          <div class="product-price">$44.99 <span class="old">$65</span></div>
+          <button class="add-btn" onclick="addCart('QuantumPad Controller')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img p-green">
+        🚁
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Drones</div>
+        <div class="product-name">AirFlow Mini FPV Drone</div>
+        <div class="stars">★★★★☆ <span style="color:var(--muted)">(73)</span></div>
+        <div class="product-row">
+          <div class="product-price">$89.99</div>
+          <button class="add-btn" onclick="addCart('AirFlow Mini Drone')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRENDING DEAL BANNER -->
+<section id="trending" style="padding: 0 5% 100px;">
+  <div class="trending-banner">
+    <div class="trending-text">
+      <div class="section-label">Flash Drop</div>
+      <h2>Deal of the Week:<br>The StevenVerse Bundle</h2>
+      <p>Grab our curated trending bundle — earbuds, watch, and LED strips — at 35% off. Limited stock.</p>
+      <div class="timer">
+        <div class="time-box"><div class="time-num" id="th">08</div><div class="time-label">Hours</div></div>
+        <div class="time-box"><div class="time-num" id="tm">34</div><div class="time-label">Mins</div></div>
+        <div class="time-box"><div class="time-num" id="ts">22</div><div class="time-label">Secs</div></div>
+      </div>
+      <br>
+      <a href="#shop" class="btn-primary" style="display:inline-block;margin-top:8px;">Grab the Bundle — $119.99</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="features">
+  <div style="text-align:center; max-width:580px; margin: 0 auto 0;">
+    <div class="section-label">Why Steven Verse</div>
+    <h2 class="section-title">Built for the Modern Buyer</h2>
+    <p class="section-sub">No middleman markups, no delays. Just the gear you want, fast.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Fast Dispatch</div>
+      <div class="feature-desc">Orders processed within 24–48 hours. We don't sit on your order.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <div class="feature-title">Global Shipping</div>
+      <div class="feature-desc">We ship worldwide. Whether you're in Cairo or California, we've got you.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💎</div>
+      <div class="feature-title">Curated Quality</div>
+      <div class="feature-desc">Every product is hand-tested and reviewed before it lands on our store.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-desc">Not happy? 30-day hassle-free returns, no questions asked.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <div class="feature-title">Secure Checkout</div>
+      <div class="feature-desc">End-to-end encrypted payments. Shop with full peace of mind.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">Trend Alerts</div>
+      <div class="feature-desc">Be the first to know when a new viral product drops in our store.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-label" style="text-align:center">Stay Ahead</div>
+    <h2>Drop Alerts. Exclusive Deals.<br>Zero Spam.</h2>
+    <p>Join the Steven Verse crew and get notified the moment something hot drops.</p>
+    <div class="email-row">
+      <input type="email" placeholder="your@email.com" id="emailInput"/>
+      <button class="btn-primary" onclick="subscribe()">Get Notified</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Steven<span>Verse</span></a>
+      <p>Your go-to store for next-gen electronics and trending products. Shipped fast, priced right.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Wearables</a></li>
+        <li><a href="#">Smart Home</a></li>
+        <li><a href="#">Gaming</a></li>
+        <li><a href="#">Trending</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 StevenVerse. All rights reserved.</p>
+    <div class="socials">
+      <a class="social-btn" href="#" title="Instagram">📸</a>
+      <a class="social-btn" href="#" title="TikTok">🎵</a>
+      <a class="social-btn" href="#" title="Twitter / X">✖</a>
+      <a class="social-btn" href="#" title="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+  function addCart(name) { showToast('✅ ' + name + ' added to cart!'); }
+  function subscribe() {
+    const v = document.getElementById('emailInput').value;
+    if (!v.includes('@')) { showToast('⚠️ Enter a valid email.'); return; }
+    showToast('🎉 You\'re in! Watch for exclusive drops.');
+    document.getElementById('emailInput').value = '';
+  }
+  function filterTab(el) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Countdown timer
+  let total = 8 * 3600 + 34 * 60 + 22;
+  setInterval(() => {
+    total--;
+    if (total < 0) total = 0;
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    document.getElementById('th').textContent = String(h).padStart(2,'0');
+    document.getElementById('tm').textContent = String(m).padStart(2,'0');
+    document.getElementById('ts').textContent = String(s).padStart(2,'0');
+  }, 1000);
+</script>
+</body>
+</html>
